@@ -1,9 +1,9 @@
 # Rikus Desktopuhr
 
-**A clock on your Xfce, Cinnamon or GNOME desktop — four clocks to choose from, behind all your windows.**
-Free of charge, no sign-up, no code.
+**Nine clocks right on your Linux desktop — behind all windows, built in native Rust for all major desktops and five Linux distributions.**
+Free of charge with your personal activation code (not needed on Rikus OS).
 
-➡️ **Website and download: https://desktopuhr.rikus.info**
+➡️ **Website, interactive preview & free activation code: https://desktopuhr.rikus.info**
 
 ---
 
@@ -11,79 +11,88 @@ Free of charge, no sign-up, no code.
 
 ### What it does
 
-Rikus Desktopuhr puts a clock right onto your wallpaper: behind all windows, without a
+Rikus Desktopuhr puts a calm clock right onto your wallpaper: behind all windows, without a
 button in the panel, on every workspace — like a clock on the wall.
 
-- **Four clocks:** Ring, Glass card, Classic hands and Minimal hands. Each one lets you
-  switch three things on and off, for example the seconds or the date.
-- **Classic hands** shows the date in a small window, like a real watch: *Tue 22 Sep*.
-- **Move it** with the mouse or pick one of nine fixed places. The clock remembers where it was.
-- **Size** from 70 to 140 percent, three Rikus colours, light and dark — dark is anthracite, never black.
-- **See-through background**, from solid to invisible. Each clock remembers its value,
-  separately for light and dark.
-- **A right-click** on the clock opens “Einstellungen” (settings) and “Schließen” (close).
-- **Starts by itself** after you log in — on Xfce and Cinnamon you can switch that off in the settings,
-  on GNOME under Extensions.
-- Weekday and date on the clock follow your computer’s language — German or English.
-  The settings window speaks German.
+- **Nine clocks to choose from:** Ring, Glass card, Classic hands, Minimal hands, Flip digits,
+  Tower, Calendar page, Ceramic and Glowing dots — each with three toggles of its own
+  (seconds, date, weekday pills, day progress bar, calendar week and more).
+- **One package for all major desktops:** GNOME (45 to 51), Xfce, Cinnamon, KDE Plasma, MATE,
+  LXQt, LXDE, Openbox, Fluxbox, JWM, IceWM and Rikus OS. Existing 64-bit installations of
+  `rikus-desktopuhr-gnome` automatically switch to `rikus-desktopuhr` on upgrade.
+- **Simple colour & background controls (just like Rikus Kreise and Rikus Weather):**
+  Light or dark (anthracite, never black), custom accent colour, custom background colour
+  and smooth transparency from 0 to 100 percent.
+- **Move & resize freely:** Grab and drag with the mouse or pick one of nine fixed places;
+  size from 70 to 140 percent.
+- **German & English:** The full interface, weekday and date follow your computer’s language.
+- **Fast & power-saving in native Rust:** No Python, wakes only once a minute when seconds
+  are turned off, checks for updates in the background and starts by itself at login.
 
-### Install (Xfce or Cinnamon — for example MX Linux, or Linux Mint with Xfce or Cinnamon)
+### Install
 
-Add the package repository once:
+Get your free personal activation code once at **https://desktopuhr.rikus.info/anmelden**
+(works for all free Rikus programs; not needed on Rikus OS).
+
+#### Debian, Ubuntu, Linux Mint, MX Linux & Rikus OS (`apt`)
 
 ```sh
-sudo install -d /etc/apt/keyrings && sudo curl -fsSL https://apt.rikus.info/rikus-apt.gpg -o /etc/apt/keyrings/rikus.gpg
+sudo apt install -y curl && sudo install -d -m 755 /etc/apt/keyrings && sudo curl -fsSL https://apt.rikus.info/rikus-apt.gpg -o /etc/apt/keyrings/rikus.gpg && sudo chmod 644 /etc/apt/keyrings/rikus.gpg
 echo "deb [signed-by=/etc/apt/keyrings/rikus.gpg] https://apt.rikus.info stable main" | sudo tee /etc/apt/sources.list.d/rikus.list
-```
-
-Then install:
-
-```sh
 sudo apt update && sudo apt install rikus-desktopuhr
 ```
 
-Then click “Rikus Desktopuhr” once in the start menu — from your next login on it comes up
-by itself. To remove the repository again (the clock stays installed):
+#### Arch Linux & CachyOS (`pacman`)
 
 ```sh
-sudo rm /etc/apt/sources.list.d/rikus.list /etc/apt/keyrings/rikus.gpg && sudo apt update
+curl -fsSL https://pacman.rikus.info/rikus.gpg | sudo pacman-key --add - && sudo pacman-key --lsign-key 23777DE50A404FDD68D1CBD59C1F63AB5C67A05B
+grep -q '^\[rikus\]' /etc/pacman.conf || printf '\n[rikus]\nServer = https://pacman.rikus.info/$arch\n' | sudo tee -a /etc/pacman.conf
+sudo pacman -Syu rikus-desktopuhr
 ```
 
-Or download the file directly on **https://desktopuhr.rikus.info**.
+*(If Arch says “There is no secret key available to sign with”, run `sudo pacman-key --init` once and repeat step 1.)*
 
-### Install (GNOME 48 — for example Debian 13 with GNOME)
-
-On GNOME the clock is an extension of the desktop, in its own package **rikus-desktopuhr-gnome**.
-Add the package repository as shown above, then install:
+#### Fedora (`dnf`)
 
 ```sh
-sudo apt update && sudo apt install rikus-desktopuhr-gnome
+sudo dnf config-manager addrepo --from-repofile=https://rpm.rikus.info/fedora/rikus.repo
+sudo dnf install rikus-desktopuhr
 ```
 
-Then log out and back in once — the clock is on your desktop. A right-click on it opens the
-settings; the switch “start at login” is not there: on GNOME you switch the clock on and off
-under **Extensions**. Please install it only on a GNOME desktop — on any other desktop it would
-bring along the whole GNOME environment. Or download the file directly on
-**https://desktopuhr.rikus.info**.
+#### openSUSE Tumbleweed (`zypper`)
 
-### What you need
+```sh
+sudo rpm --import https://rpm.rikus.info/opensuse/RPM-GPG-KEY-rikus
+sudo zypper addrepo https://rpm.rikus.info/opensuse/rikus.repo
+sudo zypper install rikus-desktopuhr
+```
 
-**The Xfce or Cinnamon desktop** for the package rikus-desktopuhr — **or GNOME 48** for the package
-rikus-desktopuhr-gnome. On other desktops such as KDE the clock has not been tried
-out yet, and other GNOME versions neither. For the see-through background on Xfce, compositing
-has to be switched on — on MX Linux it is on out of the box.
+#### Void Linux (`xbps`, x86_64 glibc)
+
+```sh
+echo 'repository=https://xbps.rikus.info' | sudo tee /etc/xbps.d/10-rikus.conf
+sudo xbps-install -S rikus-desktopuhr
+```
+
+On GNOME, log out once and back in after installing. Right-click the clock at any time to open the settings.
+
+### Requirements
+
+64-bit Linux (Debian 13, Ubuntu 24.04+, Linux Mint 22, MX Linux 25, Arch Linux, CachyOS, Fedora,
+openSUSE Tumbleweed, Void Linux or Rikus OS). Older systems (Debian 12 / MX Linux 23), ARM and
+32-bit remain on the previous version (`1.1` / `0.9`) via `apt.rikus.info`.
 
 ### Current version
 
-**1.1** (24 September 2026) — now also for Cinnamon, and exactly in place on an enlarged display.
-**0.9** (22 September 2026) was the first version; since 23 September 2026 it is also available for GNOME 48,
-as its own package rikus-desktopuhr-gnome (still 0.9).
-All changes, in German and English: https://desktopuhr.rikus.info/aenderungen
+**2.0.0** (7 December 2026) — complete native Rust rebuild with nine clocks, new Kreise/Weather
+colour controls, integrated GNOME 45–51 support, full German/English UI, background update check
+and official packages for all five Linux package sources.
+Full changelog (German & English): https://desktopuhr.rikus.info/aenderungen
 
 ### Where the code lives
 
 This page is the **contact point**, not the source archive. The program is delivered through
-the website and the package repository above, not from here.
+the website and the official package repositories above, not from here.
 Use **Issues** for bug reports and questions — or write through the form on the website:
 https://desktopuhr.rikus.info/schreiben
 
@@ -93,78 +102,89 @@ https://desktopuhr.rikus.info/schreiben
 
 ### Was es macht
 
-Rikus Desktopuhr stellt eine Uhr direkt auf dein Hintergrundbild: hinter alle Fenster,
+Rikus Desktopuhr stellt eine ruhige Uhr direkt auf dein Hintergrundbild: hinter alle Fenster,
 ohne Knopf in der Leiste, auf jede Arbeitsfläche — wie eine Uhr an der Wand.
 
-- **Vier Uhren:** Ring, Glaskarte, Zeiger klassisch und Zeiger minimal. Bei jeder lassen
-  sich drei Dinge ein- und ausschalten, zum Beispiel Sekunden oder Datum.
-- **Zeiger klassisch** zeigt das Datum in einem kleinen Fenster, wie bei einer echten Uhr: *Di 22. Sep*.
-- **Verschieben** mit der Maus oder eine von neun festen Lagen wählen. Die Uhr merkt sich ihren Platz.
-- **Größe** von 70 bis 140 Prozent, drei Rikus-Farben, Hell und Dunkel — Dunkel ist Anthrazit, nie Schwarz.
-- **Durchsichtiger Hintergrund**, von deckend bis unsichtbar. Jede Uhr merkt sich ihren
-  Wert, für Hell und Dunkel getrennt.
-- **Ein Rechtsklick** auf die Uhr öffnet „Einstellungen“ und „Schließen“.
-- **Startet von selbst** nach dem Anmelden — unter Xfce und Cinnamon lässt sich das in den Einstellungen
-  abschalten, unter GNOME bei den Erweiterungen.
-- Wochentag und Datum auf der Uhr folgen der Sprache des Rechners — Deutsch oder Englisch.
+- **Neun Uhren zur Wahl:** Ring, Glaskarte, Zeiger klassisch, Zeiger minimal, Klappzahlen,
+  Turm, Kalenderblatt, Keramik und Leuchtpunkte — jede mit drei eigenen Schaltern
+  (Sekunden, Datum, Wochentage, Tagesbalken, Kalenderwoche und mehr).
+- **Ein Paket für alle großen Desktops:** GNOME (45 bis 51), Xfce, Cinnamon, KDE Plasma, MATE,
+  LXQt, LXDE, Openbox, Fluxbox, JWM, IceWM und Rikus OS. Bestehende 64-Bit-Installationen von
+  `rikus-desktopuhr-gnome` wechseln beim Aktualisieren automatisch auf `rikus-desktopuhr`.
+- **Einfache Farb- und Hintergrundwahl (genau wie bei Rikus Kreise und Rikus Weather):**
+  Hell oder Dunkel (Anthrazit, nie Schwarz), eigene Akzentfarbe, eigene Hintergrundfarbe und
+  stufenlose Durchsichtigkeit von 0 bis 100 Prozent.
+- **Frei verschieben und vergrößern:** Mit der Maus anfassen und ziehen oder eine von neun
+  festen Stellen wählen; Größe von 70 bis 140 Prozent.
+- **Deutsch und Englisch:** Oberfläche, Wochentag und Datum folgen komplett der Sprache des Rechners.
+- **Schnell und sparsam in nativem Rust:** Ohne Python, weckt ohne Sekunden nur einmal pro
+  Minute auf, prüft im Hintergrund auf neue Fassungen und startet nach dem Anmelden von selbst.
 
-### Installieren (Xfce oder Cinnamon — zum Beispiel MX Linux oder Linux Mint mit Xfce oder Cinnamon)
+### Installieren
 
-Die Paketquelle einmal eintragen:
+Deinen kostenlosen persönlichen Freischaltcode bekommst du einmalig auf
+**https://desktopuhr.rikus.info/anmelden** (gilt für alle kostenlosen Rikus-Programme;
+auf Rikus OS nicht nötig).
+
+#### Debian, Ubuntu, Linux Mint, MX Linux & Rikus OS (`apt`)
 
 ```sh
-sudo install -d /etc/apt/keyrings && sudo curl -fsSL https://apt.rikus.info/rikus-apt.gpg -o /etc/apt/keyrings/rikus.gpg
+sudo apt install -y curl && sudo install -d -m 755 /etc/apt/keyrings && sudo curl -fsSL https://apt.rikus.info/rikus-apt.gpg -o /etc/apt/keyrings/rikus.gpg && sudo chmod 644 /etc/apt/keyrings/rikus.gpg
 echo "deb [signed-by=/etc/apt/keyrings/rikus.gpg] https://apt.rikus.info stable main" | sudo tee /etc/apt/sources.list.d/rikus.list
-```
-
-Dann installieren:
-
-```sh
 sudo apt update && sudo apt install rikus-desktopuhr
 ```
 
-Danach im Startmenü einmal auf „Rikus Desktopuhr“ klicken — ab dem nächsten Anmelden kommt
-sie von selbst. Die Paketquelle wieder loswerden (die Uhr bleibt installiert):
+#### Arch Linux & CachyOS (`pacman`)
 
 ```sh
-sudo rm /etc/apt/sources.list.d/rikus.list /etc/apt/keyrings/rikus.gpg && sudo apt update
+curl -fsSL https://pacman.rikus.info/rikus.gpg | sudo pacman-key --add - && sudo pacman-key --lsign-key 23777DE50A404FDD68D1CBD59C1F63AB5C67A05B
+grep -q '^\[rikus\]' /etc/pacman.conf || printf '\n[rikus]\nServer = https://pacman.rikus.info/$arch\n' | sudo tee -a /etc/pacman.conf
+sudo pacman -Syu rikus-desktopuhr
 ```
 
-Oder die Datei direkt auf **https://desktopuhr.rikus.info** herunterladen.
+*(Erscheint auf einem ganz neuen Arch „There is no secret key available to sign with“, einmal `sudo pacman-key --init` ausführen und Schritt 1 wiederholen.)*
 
-### Installieren (GNOME 48 — zum Beispiel Debian 13 mit GNOME)
-
-Unter GNOME ist die Uhr eine Erweiterung des Desktops, im eigenen Paket **rikus-desktopuhr-gnome**.
-Die Paketquelle wie oben eintragen, dann installieren:
+#### Fedora (`dnf`)
 
 ```sh
-sudo apt update && sudo apt install rikus-desktopuhr-gnome
+sudo dnf config-manager addrepo --from-repofile=https://rpm.rikus.info/fedora/rikus.repo
+sudo dnf install rikus-desktopuhr
 ```
 
-Danach einmal ab- und wieder anmelden — die Uhr steht auf dem Desktop. Ein Rechtsklick auf die
-Uhr öffnet die Einstellungen; den Schalter „Beim Anmelden starten“ gibt es dort nicht: Unter GNOME
-schaltest du die Uhr bei den **Erweiterungen** ein und aus. Bitte nur auf einem GNOME-Desktop
-installieren — auf einem anderen Desktop würde es die ganze GNOME-Oberfläche mitbringen. Oder die
-Datei direkt auf **https://desktopuhr.rikus.info** herunterladen.
+#### openSUSE Tumbleweed (`zypper`)
+
+```sh
+sudo rpm --import https://rpm.rikus.info/opensuse/RPM-GPG-KEY-rikus
+sudo zypper addrepo https://rpm.rikus.info/opensuse/rikus.repo
+sudo zypper install rikus-desktopuhr
+```
+
+#### Void Linux (`xbps`, x86_64 glibc)
+
+```sh
+echo 'repository=https://xbps.rikus.info' | sudo tee /etc/xbps.d/10-rikus.conf
+sudo xbps-install -S rikus-desktopuhr
+```
+
+Unter GNOME nach dem Installieren einmal ab- und wieder anmelden. Ein Rechtsklick auf die Uhr öffnet jederzeit die Einstellungen.
 
 ### Was du brauchst
 
-**Den Xfce- oder Cinnamon-Desktop** für das Paket rikus-desktopuhr — **oder GNOME 48** für das Paket
-rikus-desktopuhr-gnome. Auf anderen Oberflächen wie KDE ist die Uhr noch nicht
-erprobt, andere GNOME-Fassungen ebenfalls nicht. Damit der Hintergrund unter Xfce durchsichtig
-sein kann, muss das Compositing eingeschaltet sein — bei MX Linux ist es das von Haus aus.
+64-Bit-Linux (Debian 13, Ubuntu 24.04+, Linux Mint 22, MX Linux 25, Arch Linux, CachyOS, Fedora,
+openSUSE Tumbleweed, Void Linux oder Rikus OS). Ältere Systeme (Debian 12 / MX Linux 23), ARM
+und 32-Bit bleiben über `apt.rikus.info` unverändert auf der bisherigen Fassung (`1.1` / `0.9`).
 
 ### Aktuelle Fassung
 
-**1.1** (24. September 2026) — jetzt auch für Cinnamon, und bei vergrößerter Anzeige genau an der gewählten Stelle.
-**0.9** (22. September 2026) war die erste Fassung; seit 23. September 2026 gibt es sie auch für GNOME 48,
-als eigenes Paket rikus-desktopuhr-gnome (weiter 0.9).
+**2.0.0** (7. Dezember 2026) — kompletter Neubau in nativem Rust mit neun Uhren, neuem
+Kreise-/Weather-Farbmodell, eingebauter GNOME-45-bis-51-Unterstützung, vollständiger
+deutsch-/englischer Oberfläche, Update-Prüfung und Paketen für alle fünf Linux-Paketquellen.
 Alle Änderungen, deutsch und englisch: https://desktopuhr.rikus.info/aenderungen
 
 ### Wo der Quelltext liegt
 
 Diese Seite ist die **Anlaufstelle**, nicht das Archiv des Quelltextes. Das Programm kommt über
-die Webseite und die Paketquelle oben, nicht von hier.
+die Webseite und die offiziellen Paketquellen oben, nicht von hier.
 Fehler und Fragen bitte unter **Issues** — oder über das Formular auf der Webseite:
 https://desktopuhr.rikus.info/schreiben
 
@@ -178,11 +198,12 @@ All Rikus programs / Alle Rikus-Programme: **https://programme.rikus.info**
 
 Copyright (C) 2026 Gilbert Rikus. **Alle Rechte vorbehalten. All rights reserved.**
 
-Benutzen ist kostenlos. Vervielfältigen, Verändern und Übernehmen in eigene Programme sind
-**nicht** gestattet. Der vollständige Text liegt jedem Paket als `LICENSE` bei.
+Kostenlos zu benutzen, privat wie geschäftlich. Verändern, Übernehmen in andere Programme,
+Weiterverkaufen und KI-Training sind **nicht** gestattet. Der vollständige Wortlaut liegt
+jedem Paket als `LICENSE` bei.
 
-Use is free of charge. Copying, modifying and reusing it in your own programs are **not**
-permitted. The full text ships with every package as `LICENSE`.
+Free to use for personal and commercial purposes. Modifying, reusing in other programs,
+reselling and AI training are **not** permitted. The full text ships with every package as `LICENSE`.
 
 ---
 
